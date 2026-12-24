@@ -1232,6 +1232,55 @@ html[data-theme="claymorphism"] #app { --r: 1.3rem; --r-sm: .95rem; --r-xs: .65r
 .he-praise { flex: none; font-size: 1.15rem; font-weight: 800; color: var(--tv-accent); word-break: keep-all; }
 .he-quote { flex: none; padding: .8rem 1.3rem; border-radius: 1.4rem 1.4rem 1.4rem .4rem; background: var(--tv-card); border: 1px solid var(--tv-line-strong); font-size: 1.35rem; font-weight: 800; line-height: 1.45; color: var(--tv-ink); word-break: keep-all; }
 @media (prefers-reduced-motion: reduce) { .pf-friend > img { animation: none; } }
+/* 우리 반 프로파일 · 칭찬 도장 나무 */
+.cp-body { display: grid; grid-template-columns: 36% minmax(0, 1fr); gap: 1.2rem; }
+.cp-left { min-height: 0; display: flex; flex-direction: column; align-items: center; }
+.cp-scene { flex: 1; min-height: 0; width: 100%; border-radius: var(--r); padding: .8rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: .4rem; background: linear-gradient(180deg, #A9DBFF 0%, #E9F7FF 52%, #BDE6A2 52%, #86CF80 100%); }
+.cp-kid { grid-column: span 2; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; }
+.cp-scene.n1 .cp-kid { grid-column: span 6; } .cp-scene.n2 .cp-kid, .cp-scene.n4 .cp-kid { grid-column: span 3; }
+.cp-scene.n5 .cp-kid:nth-child(4) { grid-column: 2 / span 2; }
+.cp-kid canvas { flex: 1; min-height: 0; width: 100%; animation: pzBob 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+.cp-kid span { flex: none; max-width: 100%; padding: .1rem .7rem; border-radius: 999px; background: #fff; color: #33261F; font-size: 1.15rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-card { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.cp-card .pf-h small { margin-left: .6rem; font-size: .98rem; font-weight: 700; color: var(--tv-sub); }
+.cp-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: .5rem; align-items: center; }
+.cp-a { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
+.cp-a i { width: 6.6rem; height: 6.6rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; background: conic-gradient(var(--tv-accent) var(--p), color-mix(in srgb, var(--tv-ink) 14%, transparent) 0); }
+.cp-a i span { width: 5.6rem; height: 5.6rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; background: color-mix(in srgb, var(--fc) 55%, #fff); }
+.cp-a img { width: 84%; height: 84%; object-fit: contain; }
+.cp-a b { font-size: 1.05rem; font-weight: 800; line-height: 1.25; color: var(--tv-ink); word-break: keep-all; }
+.cp-a.top::after { content: '⭐'; position: absolute; top: -.2rem; left: calc(50% + 1.9rem); font-size: 1.6rem; }
+.cp-goal { display: flex; align-items: center; gap: 1.2rem; border-color: var(--tv-line-strong); }
+.cp-goal-i { flex: none; width: 9rem; height: 9rem; border-radius: 1.4rem; display: flex; align-items: center; justify-content: center; font-size: 4rem; background: color-mix(in srgb, var(--fc) 55%, #fff); }
+.cp-goal-i img { width: 88%; height: 88%; object-fit: contain; }
+.cp-goal-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .3rem; }
+.cp-goal-t strong { font-size: 2.4rem; font-weight: 900; line-height: 1.2; color: var(--tv-title); word-break: keep-all; }
+.cp-goal-t p { margin: 0; font-size: 1.45rem; font-weight: 700; line-height: 1.4; color: var(--tv-ink); word-break: keep-all; }
+.cp-join { flex: none; display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; font-weight: 800; line-height: 1.35; color: var(--tv-sub); }
+.cp-join b { font-size: 3.4rem; font-weight: 900; line-height: 1; color: var(--tv-accent); }
+.tr-body { display: grid; grid-template-columns: minmax(0, 1fr) 37%; gap: 1.2rem; }
+.tr-scene { position: relative; min-height: 0; border-radius: var(--r); overflow: hidden; background: linear-gradient(180deg, #BFE5FF 0%, #F0FAFF 78%, #BDE6A2 78%, #86CF80 100%); }
+.tr-svg { position: absolute; inset: 1.4rem 1rem 2.6rem; width: calc(100% - 2rem); height: calc(100% - 4rem); }
+.tr-leaf.new { animation: trLeaf 2.4s ease-in-out infinite; }
+@keyframes trLeaf { 0%, 100% { transform: none; } 50% { transform: scale(1.16) rotate(5deg); } }
+.tr-key { position: absolute; left: 50%; bottom: .7rem; transform: translateX(-50%); padding: .3rem 1.1rem; border-radius: 999px; background: #fff; color: #33261F; font-size: 1.08rem; font-weight: 800; white-space: nowrap; }
+.tr-num { display: grid; grid-template-columns: 1fr 1fr; text-align: center; }
+.tr-num b { display: block; font-size: 3.4rem; font-weight: 900; line-height: 1.1; color: var(--tv-accent); font-variant-numeric: tabular-nums; }
+.tr-num span { font-size: 1.15rem; font-weight: 800; color: var(--tv-ink); }
+.tr-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .6rem; overflow: hidden; }
+.tr-row { flex: 0 1 6rem; min-height: 0; display: flex; align-items: center; gap: .9rem; }
+.tr-row .tr-av { width: 4.8rem; height: 4.8rem; border-radius: 50%; }
+.tr-who { flex: 1; min-width: 0; }
+.tr-who b { display: block; font-size: 1.6rem; font-weight: 900; line-height: 1.25; color: var(--tv-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tr-who span { font-size: 1.02rem; font-weight: 700; color: var(--tv-sub); }
+.tr-attr { flex: none; display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; font-weight: 800; color: var(--tv-ink); }
+.tr-attr i { width: 3.4rem; height: 3.4rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 1.7rem; background: color-mix(in srgb, var(--fc) 55%, #fff); }
+.tr-attr img { width: 84%; height: 84%; object-fit: contain; }
+.tr-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; }
+.tr-empty img { height: 12rem; width: auto; }
+.tr-empty strong { font-size: 2rem; font-weight: 900; color: var(--tv-title); word-break: keep-all; }
+.tr-empty p { font-size: 1.35rem; font-weight: 700; line-height: 1.5; color: var(--tv-ink); word-break: keep-all; }
+@media (prefers-reduced-motion: reduce) { .cp-kid canvas, .tr-leaf.new { animation: none; } }
 </style>
 </head>
 <body>
@@ -1248,7 +1297,7 @@ html[data-theme="claymorphism"] #app { --r: 1.3rem; --r-sm: .95rem; --r-xs: .65r
     <div id="controlBar" class="ctlbar" role="toolbar" aria-label="TV 제어 바">
       <span class="ctl-status" id="ctlStatus"><i id="ctlDot"></i><span id="ctlStatusTxt">연결 중</span></span>
       <button type="button" class="ctl" data-act="prev" aria-label="이전 슬라이드" title="이전 슬라이드 (←)">◀</button>
-      <span class="ctl-idx" id="ctlIdx" aria-live="off">1 / 12</span>
+      <span class="ctl-idx" id="ctlIdx" aria-live="off">1 / 14</span>
       <button type="button" class="ctl" data-act="next" aria-label="다음 슬라이드" title="다음 슬라이드 (→)">▶</button>
       <button type="button" class="ctl ctl-wide" data-act="toggle-pause" id="btnPause" aria-label="일시정지" title="일시정지 / 재생 (Space)">⏸ 일시정지</button>
       <select id="intervalSel" class="ctl-sel" aria-label="슬라이드 전환 간격" title="전환 간격">
@@ -1327,7 +1376,7 @@ const BRAND_IMG = {
    IB 학습자상 복도 스마트 TV 전용 웹앱 (로그인 없는 읽기 전용)
    - Firebase RTDB REST 읽기 전용 (GET) · X-Firebase-ETag 30초 폴링(304 = 0 bytes)
    - 비밀번호/관리자/심사 관련 경로·UI 없음 (settings/pw, entryCode 요청 안 함)
-   - 12개 슬라이드 자동 순환 + 하단 고정 학교 안내 바(날짜·시계·급식·공지·QR)
+   - 14개 슬라이드 자동 순환 + 하단 고정 학교 안내 바(날짜·시계·급식·공지·QR)
    - 11종 디자인 테마 · 순수 JS QR 코드 생성기(외부 CDN 없음)
    ═══════════════════════════════════════════════════════════════════ */
 
@@ -1631,7 +1680,7 @@ function sanitizeReflections(raw) {
 }
 function sanitizeSettings(raw) {
   const s = (raw && typeof raw === 'object') ? raw : {};
-  return { theme: s.theme || null, schoolTarget: s.schoolTarget || null, tvNotice: s.tvNotice || null, currentSchoolYear: s.currentSchoolYear == null ? null : s.currentSchoolYear };
+  return { theme: s.theme || null, schoolTarget: s.schoolTarget || null, tvNotice: s.tvNotice || null, currentSchoolYear: s.currentSchoolYear == null ? null : s.currentSchoolYear, tvProfile: s.tvProfile && typeof s.tvProfile === 'object' ? s.tvProfile : null };
 }
 
 /* ───────────── 6. 통계 계산 ───────────── */
@@ -3159,13 +3208,92 @@ function buildHeroSlide(d) {
   return slideShell('hero', title, s.name + ' 친구를 소개해요', body, list.length > 1 ? '<span class="stat-chip"><b>' + (pg + 1) + '</b> / ' + list.length + '</span>' : '');
 }
 
+/* 슬라이드 — 우리 반 프로파일: 다른 반과 견주지 않고 한 반씩 소개한다 */
+let classPage = -1, treePage = -1;
+function weekStartOf(now) { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate()); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); }
+function classProfiles(d, now) {
+  const by = {}, ws = weekStartOf(now);
+  d.classes.forEach(c => { if (c.total > 0) by[c.key] = { key: c.key, label: c.label, grade: c.grade, classNum: c.classNum, cnt: {}, old: {}, kids: [], seen: {}, week: {} }; });
+  d.approved.slice().sort((x, y) => evTime(y) - evTime(x)).forEach(e => {
+    const s = d.stuById[e.studentId] || null, c = by[evGradeOf(e, s) + '-' + evClassNumOf(e, s)]; if (!c || !ATTR_MAP[e.attrId]) return;
+    c.cnt[e.attrId] = (c.cnt[e.attrId] || 0) + 1;
+    if (evTime(e) < ws) c.old[e.attrId] = (c.old[e.attrId] || 0) + 1; else (c.week[e.attrId] = c.week[e.attrId] || {})[e.studentId] = 1;
+    if (s && !s.graduated && s.grade + '-' + s.classNum === c.key && !c.seen[s.id]) { c.seen[s.id] = 1; c.kids.push(s); }
+  });
+  return Object.values(by).filter(c => Object.keys(c.cnt).length).sort((a, b) => a.grade - b.grade || Number(a.classNum) - Number(b.classNum)).map(c => {
+    c.max = Math.max(...Object.values(c.cnt));
+    c.top = ATTRS.filter(a => c.cnt[a.id]).sort((a, b) => c.cnt[b.id] - c.cnt[a.id]).slice(0, 3).map(a => a.id);
+    /* 이번 주 도전: 지난주까지 가장 적게 해 본 학습자상 — 한 주 동안 바뀌지 않는다 */
+    c.goal = ATTRS.slice().sort((a, b) => (c.old[a.id] || 0) - (c.old[b.id] || 0) || heroHash(c.key + ws + a.id) - heroHash(c.key + ws + b.id))[0];
+    c.joined = Object.keys(c.week[c.goal.id] || {}).length; return c;
+  });
+}
+function friendImg(a) { return CharEngine.friendSrc(a.id) ? '<img src="' + CharEngine.friendSrc(a.id) + '" alt="">' : a.emoji; }
+function friendColor(a) { return (CharEngine.FRIENDS.find(f => f.attr === a.id) || {}).color || a.color; }
+function buildClassSlide(d) {
+  const title = '🏫 우리 반 프로파일', list = classProfiles(d, new Date());
+  if (!list.length) return slideShell('class-profile', title, '한 반씩 돌아가며 소개해요', '<div class="slide-body">' + emptyState('첫 번째 반을 기다리고 있어요', '실천 기록이 승인되면 우리 반이 소개돼요') + '</div>', '');
+  const pg = ((classPage % list.length) + list.length) % list.length, c = list[pg], g = c.goal;
+  const tips = profileTextOf(g.id, (S.data.settings && S.data.settings.tvProfile) || {}).tips, kids = c.kids.slice(0, 6);
+  const cell = a => { const n = c.cnt[a.id] || 0, star = c.top.indexOf(a.id) >= 0; return '<div class="cp-a' + (star ? ' top' : '') + '" style="--fc:' + friendColor(a) + ';--p:' + Math.round(n / c.max * 100) + '%"><i><span>' + friendImg(a) + '</span></i><b>' + esc(a.ko) + '</b></div>'; };
+  const body = '<div class="slide-body cp-body" data-class="' + esc(c.key) + '"><div class="cp-left"><div class="cp-scene n' + kids.length + '">' + kids.map((s, i) => '<div class="cp-kid"><canvas data-avatar="' + esc(s.charCode || '') + '" data-zoom="full" data-nobg="1" style="animation-delay:-' + (i * .43).toFixed(2) + 's" aria-hidden="true"></canvas><span>' + esc(s.name) + '</span></div>').join('') + '</div><div class="he-name">' + esc(c.label) + '</div></div>' +
+    '<div class="he-right"><div class="he-card cp-card"><div class="pf-h">우리 반의 학습자상 <small>⭐ 많이 실천한 것 · 테두리가 찰수록 많이 실천했어요</small></div><div class="cp-grid">' + ATTRS.map(cell).join('') + '</div></div>' +
+      '<div class="he-card cp-goal" data-attr="' + g.id + '" style="--fc:' + friendColor(g) + '"><div class="cp-goal-i">' + friendImg(g) + '</div><div class="cp-goal-t"><div class="pf-h">이번 주에 함께 도전해요</div><strong>' + esc(g.ko) + '</strong><p>' + esc(tips[heroHash(c.key) % tips.length] || '') + '</p></div>' +
+        '<div class="cp-join">' + (c.joined ? '<b>' + c.joined + '</b><span>명이<br>함께했어요</span>' : '<span>첫 친구를<br>기다려요</span>') + '</div></div></div></div>';
+  return slideShell('class-profile', title, c.label + '을 소개해요', body, list.length > 1 ? '<span class="stat-chip"><b>' + (pg + 1) + '</b> / ' + list.length + '</span>' : '');
+}
+
+/* 슬라이드 — 칭찬 도장 나무: 칭찬 하나가 잎 하나. 칭찬 글과 보낸 친구 이름은 받아 두지도, 보여 주지도 않는다 */
+function sanitizePraises(raw) {
+  const out = {}; if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(k => { const p = raw[k]; if (!p || typeof p !== 'object' || p.deleted) return; out[k] = { studentId: String(p.studentId || ''), attrId: String(p.attrId || ''), createdAt: Number(p.createdAt) || 0 }; });
+  return out;
+}
+const TREE_LEAF = 160, TREE_FRUIT = 50;
+/* 잎 자리: 처음 24장은 가지 끝과 가지 위, 그다음부터는 나무 갓 안에 고르게 흩어진다 */
+const TREE_POS = (function () {
+  const o = [[230, 318, 300], [770, 318, 60], [360, 150, 330], [640, 150, 30], [500, 92, 0], [152, 384, 280], [848, 384, 80], [224, 214, 290], [776, 214, 70], [436, 292, 40], [564, 292, 320], [318, 398, 20], [682, 398, 340], [500, 232, 45], [292, 246, 200], [708, 246, 160], [392, 206, 60], [608, 206, 300], [262, 424, 200], [738, 424, 160], [470, 160, 310], [530, 330, 60], [400, 452, 210], [600, 452, 150]];
+  const n = TREE_LEAF - o.length, sp = [];
+  for (let i = 0; i < n; i++) { const r = Math.sqrt((i + .5) / n), a = i * 2.399963; sp.push([500 + 400 * r * Math.cos(a), 285 + 235 * r * Math.sin(a) * (Math.sin(a) > 0 ? .86 : 1), (a * 57.3 + 40) % 360]); }
+  for (let i = 0; i < n; i++) o.push(sp[(i * 61) % n]);
+  return o;
+})();
+const FRUIT_POS = [[330, 330], [668, 300], [500, 190], [220, 270], [790, 330], [430, 400], [590, 420], [385, 190], [630, 165], [265, 400], [735, 215], [505, 320]];
+function treePraises(d) {
+  return Object.values(S.data.praises || {}).filter(p => ATTR_MAP[p.attrId] && d.stuById[p.studentId] && p.createdAt && schoolYearOfDate(new Date(p.createdAt)) === d.schoolYear).sort((a, b) => a.createdAt - b.createdAt);
+}
+function treeSvg(list) {
+  const n = list.length, fruit = Math.min(12, Math.floor(n / TREE_FRUIT)), first = Math.max(0, n - TREE_LEAF), wk = Date.now() - 7 * 86400000;
+  let s = '<svg class="tr-svg" viewBox="0 0 1000 720" aria-hidden="true"><ellipse cx="500" cy="694" rx="330" ry="22" fill="#6FBF6B"/>' +
+    '<g fill="none" stroke="#8A5A3B" stroke-linecap="round"><path d="M500 690C486 600 492 520 500 400" stroke-width="58"/><path d="M500 520C440 440 340 420 230 330M500 500C560 430 660 420 770 330M498 440C470 340 420 260 360 170M502 440C530 340 585 260 640 170M500 420C500 300 502 220 500 110" stroke-width="22"/><path d="M340 415C290 420 230 420 170 390M660 415C710 420 770 420 830 390M420 262C370 250 300 240 240 220M585 262C640 250 700 240 760 220" stroke-width="12"/></g>';
+  for (let i = first; i < n; i++) {
+    const p = list[i], q = TREE_POS[i % TREE_LEAF], neu = p.createdAt >= wk;
+    s += '<g transform="translate(' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ') rotate(' + q[2].toFixed(0) + ')"><path class="tr-leaf' + (neu ? ' new' : '') + '" d="M0 34C-30 12-26-22 0-38C26-22 30 12 0 34Z" fill="' + friendColor(ATTR_MAP[p.attrId]) + '" stroke="#33261F" stroke-opacity=".55" stroke-width="3"/><path d="M0 26V-24" stroke="#33261F" stroke-opacity=".28" stroke-width="3"/></g>';
+  }
+  for (let i = 0; i < fruit; i++) { const x = FRUIT_POS[i][0], y = FRUIT_POS[i][1]; s += '<g transform="translate(' + x + ' ' + y + ')"><path d="M0-24C4-38 14-42 22-42" fill="none" stroke="#6B4A2F" stroke-width="6" stroke-linecap="round"/><circle class="tr-fruit" r="27" fill="#EF5B52" stroke="#33261F" stroke-width="4"/><ellipse cx="-9" cy="-9" rx="7" ry="5" fill="#fff" opacity=".7"/></g>'; }
+  return s + '</svg>';
+}
+function buildTreeSlide(d) {
+  const title = '🌳 칭찬 도장 나무', list = treePraises(d), wk = list.filter(p => p.createdAt >= Date.now() - 7 * 86400000);
+  if (!list.length) return slideShell('praise-tree', title, '친구를 칭찬하면 잎이 하나씩 자라요', '<div class="slide-body tr-body"><div class="tr-scene">' + treeSvg([]) + '</div><div class="he-right"><div class="he-card tr-empty"><img src="' + BRAND_IMG.characters + '" alt=""><strong>첫 번째 잎을 기다리고 있어요</strong><p>IB 학습자상 앱에서 같은 반 친구에게 칭찬 도장을 찍어 보세요!</p></div></div></div>', '');
+  const seen = {}, got = (wk.length ? wk : list).slice().reverse().filter(p => !d.stuById[p.studentId].graduated && !seen[p.studentId] && (seen[p.studentId] = 1));
+  const PER = 5, pages = Math.max(1, Math.ceil(got.length / PER)), pg = ((treePage % pages) + pages) % pages;
+  const row = p => { const s = d.stuById[p.studentId], a = ATTR_MAP[p.attrId]; return '<div class="tr-row" style="--fc:' + friendColor(a) + '">' + avHtml(s, 'tr-av') + '<div class="tr-who"><b>' + esc(s.name) + '</b><span>' + esc(classLabelOf(s)) + '</span></div><div class="tr-attr"><i>' + friendImg(a) + '</i>' + esc(a.ko) + '</div></div>'; };
+  const body = '<div class="slide-body tr-body"><div class="tr-scene">' + treeSvg(list) + '<div class="tr-key">칭찬 하나에 잎 하나 · 칭찬 ' + TREE_FRUIT + '개마다 열매 하나</div></div>' +
+    '<div class="he-right"><div class="he-card tr-num"><div><b>' + numComma(list.length) + '</b><span>올해 모인 칭찬</span></div><div><b>' + numComma(wk.length) + '</b><span>최근 7일 새 잎</span></div></div>' +
+    '<div class="he-card tr-list"><div class="pf-h">' + (wk.length ? '최근 7일에 칭찬받은 친구' : '칭찬받은 친구') + '</div>' + got.slice(pg * PER, pg * PER + PER).map(row).join('') + '</div></div></div>';
+  return slideShell('praise-tree', title, '친구를 칭찬하면 잎이 하나씩 자라요', body, pages > 1 ? '<span class="stat-chip"><b>' + (pg + 1) + '</b> / ' + pages + '</span>' : '');
+}
+
 const SLIDES = [
   { key: 'attr-stats', build: buildAttrSlide },
   { key: 'profile', build: buildProfileSlide, slow: true },
   { key: 'grade-class', build: buildGradeClassSlide },
+  { key: 'class-profile', build: buildClassSlide, slow: true },
   { key: 'hero', build: buildHeroSlide, slow: true },
   { key: 'weekly-kings', build: buildWeeklySlide },
   { key: 'plaza', build: buildPlazaSlide },
+  { key: 'praise-tree', build: buildTreeSlide, slow: true, skip: () => S.data.praises == null },
   { key: 'recent-evidence', build: buildRecentSlide },
   { key: 'hall-of-fame', build: buildHallSlide },
   { key: 'school-goal', build: buildGoalSlide },
@@ -3369,6 +3497,8 @@ function loadCacheIntoState() {
     CLOUD.secTokens = (c.secTokens && typeof c.secTokens === 'object') ? c.secTokens : {};
     CLOUD.evSeq = Number(c.evSeq) || 0;
     CLOUD.evEtags = (c.evEtags && typeof c.evEtags === 'object') ? c.evEtags : {};
+    if (c.data.praises) S.data.praises = sanitizePraises(c.data.praises);
+    else { delete CLOUD.secEtags.praises; CLOUD.secTokens = Object.assign({}, CLOUD.secTokens, { praises: '?' }); CLOUD.metaEtag = ''; }   // 아직 받은 적 없음 → 켤 때 한 번 받아 본다
     CLOUD.loaded = true;
     CLOUD.state = 'ok';
     S.cacheLoaded = true;
@@ -3426,11 +3556,11 @@ async function pullOnce(force) {
       if (meta && typeof meta === 'object' && meta.sec && typeof meta.sec === 'object') {
         const sec = meta.sec;
         pendingTokens = sec;
-        sections = ['students', 'evidence', 'reflections', 'settings'].filter(s =>
+        sections = ['students', 'evidence', 'reflections', 'praises', 'settings'].filter(s =>
           !CLOUD.loaded || String(sec[s] || '') !== String(CLOUD.secTokens[s] || '')
         );
       } else {
-        sections = ['students', 'evidence', 'reflections', 'settings'];
+        sections = ['students', 'evidence', 'reflections', 'praises', 'settings'];
       }
       let changed = false;
       let evFail = false;
@@ -3469,6 +3599,13 @@ async function pullOnce(force) {
           CLOUD.secEtags[sec] = r.etag;
         }
       }
+      let praiseFail = false;
+      if (sections.indexOf('praises') >= 0) {
+        try {
+          const r = await fetchWithEtag('praises.json', CLOUD.secEtags.praises || '');
+          if (!r.notModified) { CLOUD.secEtags.praises = r.etag || ''; S.data.praises = sanitizePraises(r.data); changed = true; }
+        } catch (e) { if (/40[13]/.test(e.message)) { if (S.data.praises !== null) changed = true; S.data.praises = null; delete CLOUD.secEtags.praises; } else praiseFail = true; }
+      }
       if (sections.indexOf('settings') >= 0) {
         const cur = S.data.settings || (S.data.settings = { theme: null, schoolTarget: null, tvNotice: null, currentSchoolYear: null });
         for (const p of ['theme', 'schoolTarget', 'tvNotice', 'currentSchoolYear', 'tvProfile']) {
@@ -3485,9 +3622,10 @@ async function pullOnce(force) {
       }
       if (pendingTokens) {
         /* 부분 증거 수신이 일부 실패하면 evidence 토큰을 유지해 다음 폴링에 다시 시도 */
-        if (evFail) {
-          const t = Object.assign({}, pendingTokens); t.evidence = CLOUD.secTokens.evidence || '';
-          CLOUD.secTokens = t;
+        if (evFail || praiseFail) {
+          const t = Object.assign({}, pendingTokens); if (evFail) t.evidence = CLOUD.secTokens.evidence || ''; else CLOUD.evSeq = metaEvSeq;
+          if (praiseFail) t.praises = CLOUD.secTokens.praises || '';
+          CLOUD.secTokens = t; CLOUD.metaEtag = '';
         } else {
           CLOUD.secTokens = pendingTokens;
           CLOUD.evSeq = metaEvSeq;
@@ -3638,11 +3776,12 @@ function resetTimer() {
   }, slideMs());
 }
 function slideMs() { return S.intervalMs * (SLIDES[S.slideIdx] && SLIDES[S.slideIdx].slow ? 1.5 : 1); }   // 읽을 글이 많은 화면은 1.5배 오래
-function goToSlide(i) {
+function goToSlide(i, back) {
   const n = SLIDES.length;
   S.slideIdx = ((i % n) + n) % n;
+  for (let k = 0; k < n && SLIDES[S.slideIdx].skip && SLIDES[S.slideIdx].skip(); k++) S.slideIdx = (S.slideIdx + (back ? n - 1 : 1)) % n;   // 받을 수 없는 자료의 화면은 건너뛴다
   S.slideStartedAt = Date.now();
-  { const k = SLIDES[S.slideIdx].key; if (k === 'plaza') plazaPage++; else if (k === 'profile') profPage++; else if (k === 'hero') heroPage++; }
+  { const k = SLIDES[S.slideIdx].key; if (k === 'plaza') plazaPage++; else if (k === 'profile') profPage++; else if (k === 'hero') heroPage++; else if (k === 'class-profile') classPage++; else if (k === 'praise-tree') treePage++; }
   renderCurrentSlide();
   ensureSubTimer();
 }
@@ -3651,7 +3790,7 @@ function nextSlide(user) {
   resetTimer();
 }
 function prevSlide() {
-  goToSlide(S.slideIdx - 1);
+  goToSlide(S.slideIdx - 1, true);
   resetTimer();
 }
 function togglePause() {
